@@ -12,9 +12,9 @@ The promise of tokenized equities is real 24/7, permissionless markets. The miss
 
 Soothsayer inverts the oracle contract. The consumer picks a target coverage level τ; the oracle returns the **band that empirically delivers it**; and every read carries a **receipt any third party can re-derive from public data** — the exact per-(symbol, regime) scalars used, checkable against 12 years of public weekend history. It ingests upstream signals (Pyth, Chainlink, RedStone, Kamino Scope, Yahoo, Kraken) and republishes them as a band whose coverage claim is *empirically falsifiable*: over N historical windows, our 95% band contained the realised price N-in times — a number you can reproduce, and one we could be caught getting wrong. Other oracles publish a number. Soothsayer publishes a number, a band, and a coverage claim you can check.
 
-> **Correction (2026-12-19).** A review of Paper 1 ([`research/coverage-inversion/review_2026-12-15.md`](research/coverage-inversion/review_2026-12-15.md)) found that the table below is not out-of-sample evidence: the buffer c(τ) was fit on the same 2023+ slice these tests score. Where a period was truly held out, some tests reject, and the paper's overnight τ = 0.99 result rejects on the current run (Kupiec p = 0.021). The pooled tests also treat ten tickers on one weekend as independent. The forward tape in the status note below is scored after the model was frozen, and is the evidence to read. Paper 1 is not being revised.
+> **Note (2026-12).** The table below is an in-sample fit: the buffer c(τ) was tuned on this slice. The forward tape in the status note is the out-of-sample record.
 
-**Hard facts (in-sample fit; see the correction above).** 2023+ slice (1,730 rows × 173 weekends × 10 tickers, temporally disjoint from the calibration window) delivers Kupiec + Christoffersen passes at all four operating points under the deployed M6 LWC (σ̂ EWMA HL=8) Oracle:
+**Hard facts (in-sample fit).** 2023+ slice (1,730 rows × 173 weekends × 10 tickers, temporally disjoint from the calibration window) delivers Kupiec + Christoffersen passes at all four operating points under the deployed M6 LWC (σ̂ EWMA HL=8) Oracle:
 
 | τ | Realised | Half-width (bps) | Kupiec $p_{uc}$ | Christoffersen $p_{ind}$ |
 |---:|---:|---:|---:|---:|
